@@ -3,6 +3,21 @@ import { SEO } from 'astro-seo';
 import Layout from '../components/Layouts/Main.astro';
 import profile from '../images/profile-small.png';
 import { Image } from 'astro:assets';
+
+const games = [
+    'boom-party',
+    'paintball',
+    'night-shift',
+    'dead-weight',
+    'pecking-order',
+    'divot-derby',
+    'repo-derby',
+    'crumple-zone',
+    'hand-me-downs',
+    'chess-club',
+    'last-cage-up',
+    'hung-out-to-dry',
+];
 ---
 
 <Layout>
@@ -56,5 +71,62 @@ import { Image } from 'astro:assets';
                 alt="Luke with a camera bag on when he was much younger"
             />
         </div>
+
+        <a
+            href="https://games.lukebouch.com"
+            class="group relative mt-16 block overflow-hidden rounded-2xl bg-gradient-to-br from-slate-700 via-slate-800 to-slate-950 shadow-xl ring-1 ring-slate-900/10 transition hover:-translate-y-0.5 hover:shadow-2xl"
+        >
+            <div
+                class="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl transition group-hover:bg-sky-400/30"
+                aria-hidden="true"
+            >
+            </div>
+            <div
+                class="relative h-64 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:absolute md:inset-y-0 md:left-[48%] md:right-0 md:h-auto md:[mask-image:linear-gradient(to_right,transparent,black_20%)]"
+                aria-hidden="true"
+            >
+                <ul
+                    class="absolute left-1/2 top-1/2 grid w-[140%] -translate-x-1/2 -translate-y-1/2 -rotate-12 grid-cols-3 gap-3 transition duration-500 group-hover:scale-105 md:w-[135%]"
+                >
+                    {
+                        games.map((slug) => (
+                            <li class="overflow-hidden rounded-lg shadow-lg ring-1 ring-white/10">
+                                <img
+                                    class="aspect-[5/2] w-full object-cover"
+                                    src={`/games/${slug}.svg`}
+                                    alt=""
+                                    width="500"
+                                    height="200"
+                                    loading="lazy"
+                                />
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+            <div class="relative p-8 md:w-[45%] md:p-10">
+                <p
+                    class="text-xs font-semibold uppercase tracking-widest text-slate-400"
+                >
+                    Side projects
+                </p>
+                <h2 class="mt-2 text-2xl font-bold tracking-tight text-white">
+                    I also build small games
+                </h2>
+                <p class="mt-2 text-slate-300">
+                    Quick browser games you can play right now at
+                    games.lukebouch.com.
+                </p>
+                <span
+                    class="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition group-hover:bg-white/20"
+                >
+                    Play now
+                    <span
+                        class="transition group-hover:translate-x-1"
+                        aria-hidden="true">→</span
+                    >
+                </span>
+            </div>
+        </a>
     </section>
 </Layout>
